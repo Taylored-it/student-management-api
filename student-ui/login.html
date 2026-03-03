@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Student Management System</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+    <div class="login-wrapper">
+        <div class="login-card">
+            <h1>Student Management System</h1>
+            <p class="subtitle">Sign in to continue</p>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Enter username" required />
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter password" required />
+                </div>
+                <button type="submit" class="btn-login">Login</button>
+                <p id="loginMessage"></p>
+            </form>
+            <p class="hint">Default credentials: <strong>admin</strong> / <strong>admin123</strong></p>
+        </div>
+    </div>
+
+    <script>
+        if (localStorage.getItem("authToken")) {
+            window.location.href = "index.html";
+        }
+
+        document.getElementById("loginForm").addEventListener("submit", async function (e) {
+            e.preventDefault();
+
+            const username = document.getElementById("username").value;
+            const password = document.getElementById("password").value;
+            const token = btoa(username + ":" + password);
+            const message = document.getElementById("loginMessage");
+
+            try {
+                const response = await fetch("http://localhost:8080/api/students?page=0&size=1", {
+                    headers: { "Authorization": "Basic " + token }
+                });
+
+                if (response.ok) {
+                    localStorage.setItem("authToken", token);
+                    window.location.href = "index.html";
+                } else {
+                    message.style.color = "red";
+                    message.textContent = "Invalid username or password.";
+                }
+            } catch (error) {
+                message.style.color = "red";
+                message.textContent = "Could not connect to the server.";
+            }
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,26 @@
+# Maven
+demo/target/
+demo/.mvn/wrapper/maven-wrapper.jar
+!demo/**/src/main/**/target/
+!demo/**/src/test/**/target/
+
+# IDE
+.idea
+*.iws
+*.iml
+*.ipr
+.vscode/
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+# Build artifacts
+demo/build/
+demo/HELP.md
+
+# Sensitive config — use application-example.properties as a template
+demo/src/main/resources/application.properties

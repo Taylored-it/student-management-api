@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>Student Management System</h1>
+        <button onclick="logout()" class="btn-logout">Logout</button>
+    </header>
+
+    <main>
+
+        <!-- Add Student Form -->
+        <section class="form-section">
+            <h2>Add Student</h2>
+            <form id="studentForm">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" placeholder="Enter full name" required />
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="Enter email address" required />
+                </div>
+                <div class="form-group">
+                    <label for="course">Course</label>
+                    <input type="text" id="course" placeholder="Enter course name" required />
+                </div>
+                <button type="submit" class="btn-add">Add Student</button>
+            </form>
+            <p id="formMessage"></p>
+        </section>
+
+        <!-- Students Table -->
+        <section class="table-section">
+            <div class="table-header">
+                <h2>Students</h2>
+                <div class="table-controls">
+                    <input type="text" id="searchInput" placeholder="Search by name..." oninput="handleSearch()" />
+                    <button onclick="loadStudents()" class="btn-refresh">Refresh</button>
+                </div>
+            </div>
+            <table id="studentTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Course</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="studentBody">
+                    <tr><td colspan="5" class="empty-msg">No students found.</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal-overlay hidden">
+        <div class="modal">
+            <h2>Edit Student</h2>
+            <form id="editForm">
+                <input type="hidden" id="editId" />
+                <div class="form-group">
+                    <label for="editName">Name</label>
+                    <input type="text" id="editName" required />
+                </div>
+                <div class="form-group">
+                    <label for="editEmail">Email</label>
+                    <input type="email" id="editEmail" required />
+                </div>
+                <div class="form-group">
+                    <label for="editCourse">Course</label>
+                    <input type="text" id="editCourse" required />
+                </div>
+                <div class="modal-buttons">
+                    <button type="submit" class="btn-save">Save</button>
+                    <button type="button" onclick="closeModal()" class="btn-cancel">Cancel</button>
+                </div>
+            </form>
+            <p id="editMessage"></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
